@@ -58,5 +58,11 @@ export async function onRequest({ request: req, env }) {
     if (String(e).includes("UNIQUE")) return json({ error: "This email is already registered." }, 409);
     return json({ error: "Could not save your registration. Please try again." }, 500);
   }
-  return json({ ok: true });
+  let stats = null;
+  try {
+    const t = await env.DB.prepare("SELECT COUNT(*) AS total, COUNT(DISTINCT country) AS countries FROM registrations").first();
+    const { results } = await env.DB.prepare("SELECT level, COUNT(*) AS n FROM registrations GROUP BY level").all();
+    stats = { total: t.total, countries: t.countries, levels: Object.fromEntries(results.map(x => [x.level, x.n])) };
+  } catch {}
+  return json({ ok: true, stats });
 }
