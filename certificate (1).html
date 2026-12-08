@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin"><meta name="theme-color" content="#5D0703"><title>Certificate | Global Teen Builders</title><link rel="icon" href="/logo-120.png"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playball&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}body{font:16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;color:#5D0703;background:#EEDCC8;-webkit-font-smoothing:antialiased}
+a{color:#5D0703;font-weight:700}header{background:rgba(238,220,200,.92);backdrop-filter:blur(10px);border-bottom:1px solid #D8BD9E;position:sticky;top:0}.w{max-width:820px;margin:0 auto;padding:0 22px}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}.lg{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}.lg img{width:30px;height:30px}
+.bk,button,.btn{background:#5D0703;color:#F7ECDF;text-decoration:none;padding:12px 24px;border-radius:999px;font:700 15px 'Plus Jakarta Sans',sans-serif;border:0;cursor:pointer;display:inline-block;margin:8px 8px 0 0}
+button.g{background:rgba(93,7,3,.08);color:#5D0703;border:1px solid rgba(93,7,3,.25)}button:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:56px 0 24px}.hero small{font-weight:700;opacity:.7}.hero h1{font:400 clamp(44px,9vw,76px)/1.05 'Playball',cursive;margin:6px 0 10px}.hero p{color:#7B3B33}
+.card{background:#F7ECDF;border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 50px rgba(93,7,3,.1);margin-bottom:60px}
+h2{font-size:20px;margin:28px 0 6px}h2:first-child{margin-top:0}p,li{color:#7B3B33}ul{padding-left:22px}
+input[type=text],input:not([type]),textarea{width:100%;padding:13px 16px;border:1.5px solid #D8BD9E;border-radius:12px;background:#EEDCC8;color:#5D0703;font:inherit;margin:8px 0}
+label{display:block;margin:10px 0;color:#5D0703}input[type=checkbox]{accent-color:#5D0703;margin-right:8px}canvas{width:100%;height:auto;border-radius:14px;margin:12px 0;box-shadow:0 12px 36px rgba(93,7,3,.25)}
+footer{padding:0 0 40px;text-align:center;font-size:14px;color:#7B3B33}footer a{margin:0 8px}</style></head><body>
+<header><div class="w hd"><a class="lg" href="/"><img src="/logo-120.png" alt="">Global Teen Builders</a><a class="bk" href="/" style="margin:0">Home</a></div></header>
+<main class="w"><div class="hero"><small>Founding Builder</small><h1>Certificate</h1></div><div class="card">
+<input id="n" placeholder="Member's name" maxlength="40" aria-label="Member's name">
+<input id="s" placeholder="Founder signature name" maxlength="30" value="Suman Raj" aria-label="Founder name">
+<canvas id="c" width="1754" height="1240"></canvas>
+<button id="d">Download certificate</button>
+</div></main>
+<footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/builders">Builders</a><a href="mailto:globalteenbuilders.official@gmail.com">Contact</a></footer><script>
+const c = document.getElementById("c"), x = c.getContext("2d"), n = document.getElementById("n"), F = "system-ui, sans-serif";
+function line(y, x1, x2, color = "#5D0703", w = 2) { x.fillStyle = color; x.fillRect(x1, y, x2 - x1, w); }
+function frame(m, w, color) { x.strokeStyle = color; x.lineWidth = w; x.strokeRect(m, m, 1754 - 2 * m, 1240 - 2 * m); }
+function put(t, px, y, size, color, style = "") { x.fillStyle = color; x.textAlign = "center"; do { x.font = `${style} ${size}px Georgia, "Times New Roman", serif`; size -= 2; } while (x.measureText(t).width > 1350); x.fillText(t, px, y); }
+function draw() {
+  const navy = "#5D0703", gold = "#E0C6A8", ivory = "#F2E4D4";
+  x.fillStyle = navy; x.fillRect(0, 0, 1754, 1240);
+  frame(45, 8, gold); frame(68, 2, gold);
+  [[68, 68], [1686, 68], [68, 1172], [1686, 1172]].forEach(([a, b]) => { x.save(); x.translate(a, b); x.rotate(Math.PI / 4); x.fillStyle = gold; x.fillRect(-20, -20, 40, 40); x.restore(); });
+  put("Global Teen Builders", 877, 200, 46, gold);
+  put("Certificate of Achievement", 877, 340, 92, ivory);
+  put("Founding Builder", 877, 430, 50, gold, "italic");
+  line(475, 727, 1027, gold);
+  put("Presented to", 877, 555, 36, ivory, "italic");
+  put(n.value.trim() || "Member Name", 877, 690, 120, gold, "italic");
+  line(730, 377, 1377, gold);
+  put("for completing the 3 Reel Challenge", 877, 815, 40, ivory);
+  put("and helping our community grow", 877, 872, 40, ivory);
+  x.fillStyle = gold; x.beginPath(); for (let i = 0; i < 64; i++) { const r = i % 2 ? 88 : 100, a = i * Math.PI / 32; x.lineTo(877 + r * Math.cos(a), 1025 + r * Math.sin(a)); } x.fill();
+  x.strokeStyle = navy; x.lineWidth = 4; x.beginPath(); x.arc(877, 1025, 72, 0, 7); x.stroke();
+  put("GTB", 877, 1040, 46, navy, "bold");
+  put(new Date().toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}), 380, 1035, 36, ivory);
+  line(1055, 200, 560); put("Date", 380, 1100, 28, gold);
+  line(1055, 1194, 1554); put("Founder", 1374, 1100, 28, gold);
+  put(sig.value.trim(), 1374, 1035, 44, ivory, "italic");
+}
+const sig = document.getElementById("s");
+n.oninput = sig.oninput = draw; draw();
+document.getElementById("d").onclick = () => { const a = document.createElement("a"); a.download = "founding-builder-" + (n.value.trim() || "member") + ".png"; a.href = c.toDataURL("image/png"); a.click(); };
+</script></body></html>
