@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin"><title>Parent approval | Global Teen Builders</title><style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:460px;margin:auto;padding:24px;background:#fff;color:#14161f}input[type=text]{width:100%;box-sizing:border-box;padding:12px;font:inherit;margin:8px 0}button{font:inherit;padding:12px 18px;margin:8px 8px 0 0}</style></head><body>
+<h1>Parent approval</h1><p id="info">Loading…</p>
+<div id="box" hidden><p>Members can create a profile, join teen communities, chat and share projects. Please read the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</p>
+<input type="text" id="name" placeholder="Your full name" aria-label="Your full name">
+<label><input type="checkbox" id="ok"> I am this child’s parent or legal guardian and an adult.</label>
+<p>Sign in with <b>your own</b> Google account to confirm:</p><div id="g"></div>
+<button id="yes" disabled>Allow</button><button id="no" disabled>Do not allow</button></div><p id="msg" role="status"></p>
+<script>
+const $ = s => document.querySelector(s), t = new URLSearchParams(location.search).get("t") || "";
+let cred = "";
+async function api(p, body) { const r = await fetch("/api" + p, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {}); const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; }
+async function send(approve) {
+  if (!$("#ok").checked) return $("#msg").textContent = "Please tick the box first.";
+  try { const x = await api("/parent/decide", {t, approve, credential: cred, name: $("#name").value}); $("#msg").textContent = x.status === "approved" ? "Allowed. You can reopen this link to withdraw." : "Not allowed. The account stays locked."; }
+  catch (e) { $("#msg").textContent = e.message; }
+}
+$("#yes").onclick = () => send(true); $("#no").onclick = () => send(false);
+(async () => { try {
+  const x = await api("/parent/info?t=" + encodeURIComponent(t)), {clientId} = await api("/config");
+  $("#info").textContent = x.child + " is asking to use Global Teen Builders. Current status: " + x.status; $("#box").hidden = false;
+  const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client";
+  s.onload = () => { google.accounts.id.initialize({client_id: clientId, callback: r => { cred = r.credential; $("#yes").disabled = $("#no").disabled = false; }}); google.accounts.id.renderButton($("#g"), {size: "large"}); };
+  document.head.append(s);
+} catch (e) { $("#info").textContent = e.message; } })();
+</script></body></html>
