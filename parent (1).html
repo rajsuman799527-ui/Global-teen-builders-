@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin"><meta name="theme-color" content="#5D0703"><title>Parent approval | Global Teen Builders</title><link rel="icon" href="/logo-120.png"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playball&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}body{font:16px/1.7 'Plus Jakarta Sans',system-ui,sans-serif;color:#5D0703;background:#EEDCC8;-webkit-font-smoothing:antialiased}
+a{color:#5D0703;font-weight:700}header{background:rgba(238,220,200,.92);backdrop-filter:blur(10px);border-bottom:1px solid #D8BD9E;position:sticky;top:0}.w{max-width:820px;margin:0 auto;padding:0 22px}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}.lg{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}.lg img{width:30px;height:30px}
+.bk,button,.btn{background:#5D0703;color:#F7ECDF;text-decoration:none;padding:12px 24px;border-radius:999px;font:700 15px 'Plus Jakarta Sans',sans-serif;border:0;cursor:pointer;display:inline-block;margin:8px 8px 0 0}
+button.g{background:rgba(93,7,3,.08);color:#5D0703;border:1px solid rgba(93,7,3,.25)}button:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:56px 0 24px}.hero small{font-weight:700;opacity:.7}.hero h1{font:400 clamp(44px,9vw,76px)/1.05 'Playball',cursive;margin:6px 0 10px}.hero p{color:#7B3B33}
+.card{background:#F7ECDF;border-radius:24px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 50px rgba(93,7,3,.1);margin-bottom:60px}
+h2{font-size:20px;margin:28px 0 6px}h2:first-child{margin-top:0}p,li{color:#7B3B33}ul{padding-left:22px}
+input[type=text],input:not([type]),textarea{width:100%;padding:13px 16px;border:1.5px solid #D8BD9E;border-radius:12px;background:#EEDCC8;color:#5D0703;font:inherit;margin:8px 0}
+label{display:block;margin:10px 0;color:#5D0703}input[type=checkbox]{accent-color:#5D0703;margin-right:8px}canvas{width:100%;height:auto;border-radius:14px;margin:12px 0;box-shadow:0 12px 36px rgba(93,7,3,.25)}
+footer{padding:0 0 40px;text-align:center;font-size:14px;color:#7B3B33}footer a{margin:0 8px}</style></head><body>
+<header><div class="w hd"><a class="lg" href="/"><img src="/logo-120.png" alt="">Global Teen Builders</a><a class="bk" href="/" style="margin:0">Home</a></div></header>
+<main class="w"><div class="hero"><small>For parents and guardians</small><h1>Parent approval</h1></div><div class="card">
+<p id="info">Loading…</p>
+<div id="box" hidden><p>Members can create a profile, join teen communities, chat and share projects. Please read the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</p>
+<input type="text" id="name" placeholder="Your full name" aria-label="Your full name">
+<label><input type="checkbox" id="ok"> I am this child’s parent or legal guardian and an adult.</label>
+<p>Sign in with <b>your own</b> Google account to confirm:</p><div id="g"></div>
+<button id="yes" disabled>Allow</button><button id="no" class="g" disabled>Do not allow</button></div><p id="msg" role="status"></p>
+</div></main>
+<footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/builders">Builders</a><a href="mailto:globalteenbuilders.official@gmail.com">Contact</a></footer><script>
+const $ = s => document.querySelector(s), t = new URLSearchParams(location.search).get("t") || "";
+let cred = "";
+async function api(p, body) { const r = await fetch("/api" + p, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {}); const j = await r.json(); if (!r.ok) throw new Error(j.error); return j; }
+async function send(approve) {
+  if (!$("#ok").checked) return $("#msg").textContent = "Please tick the box first.";
+  try { const x = await api("/parent/decide", {t, approve, credential: cred, name: $("#name").value}); $("#msg").textContent = x.status === "approved" ? "Allowed. You can reopen this link to withdraw." : "Not allowed. The account stays locked."; }
+  catch (e) { $("#msg").textContent = e.message; }
+}
+$("#yes").onclick = () => send(true); $("#no").onclick = () => send(false);
+(async () => { try {
+  const x = await api("/parent/info?t=" + encodeURIComponent(t)), {clientId} = await api("/config");
+  $("#info").textContent = x.child + " is asking to use Global Teen Builders. Current status: " + x.status; $("#box").hidden = false;
+  const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client";
+  s.onload = () => { google.accounts.id.initialize({client_id: clientId, callback: r => { cred = r.credential; $("#yes").disabled = $("#no").disabled = false; }}); google.accounts.id.renderButton($("#g"), {size: "large"}); };
+  document.head.append(s);
+} catch (e) { $("#info").textContent = e.message; } })();
+</script></body></html>
